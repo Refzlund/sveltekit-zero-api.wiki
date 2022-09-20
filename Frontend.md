@@ -192,7 +192,7 @@ if(!products) {
 
 #### **Accessing types**
 ```ts
-import type { ResponseBody, RequestParams } from 'sveltekit-zero-api'
+import type { ResponseBody, RequestParams } from 'sveltekit-zero-api/helpers'
 ```
 
 ResponseBody gets the body of a response, for a specific status-code.
