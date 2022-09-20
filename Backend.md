@@ -50,7 +50,7 @@ export async function POST(event: API<Post>) {
 ```
 
 ## querySpread
-A handy utility type is `querySpread` — it will make an object of your queries, and attempt to format into their respective types.
+A handy utility function is `querySpread` — it will make an object of your queries, and attempt to format into their respective types.
 
 
 ```ts
@@ -104,5 +104,61 @@ If these queries are present, they can be accessed with or without a [deconstruc
 ```
 
 
-
 ## Error Handling
+Handling errors in backend can be typed using another utility function of SvelteKit Zero API: `err` ... yeah just err.
+
+```ts
+import type { API } from './$types'
+import { querySpread, err } from 'sveltekit-zero-api'
+
+export async function POST(event: API<Post>) {
+   const { message } = await event.request.json()
+
+   const query = querySpread(event) as Post['query']
+   // We can't refer `const query` directly to `err.require`,
+   // since if query.boink is undefined, it will not be in the object in the first place.
+   const { boink, test } = query
+
+   // We define variable for our `err.handler`
+   let errorResponse
+
+   // Notice the assignemt operation:
+   if (errorResponse = err.handler(
+      // Requires these values to be present
+      err.require({ boink, test, message }),
+
+      // Requires values of object query, to have these types (via typeof)
+      err.type(query, { boink: 'string', test: 'number' }),
+
+      // (0) If a condition is failed, will result in the (1) error message:
+      err.test(boink?.length > 2, { boink: 'Must be longer than 2 characters' }),
+
+      // It matches (0) each value of each key, to the (1) Regex expression, and (2) errors if it fails:
+      err.match({ message }, /Giraffe/g, 'Must include the word "Giraffe"')
+   ))
+      // if `errorResponse` exists, then we can return it with a parameter of the status we'd return:
+      return errorResponse('BadRequest')
+
+   ...
+```
+
+### `err` (short for error)
+#### `err.handler(...args: (Record<any,any> | null)[])`
+Returns a response-function if an error (argument that is an object with 1 or more keys) is reported.<br>
+If an object-argument has any keys, `err.handler` will resolve as an error occurred. If the argument is empty or null/undefined — then the handler won't resolve as an error.
+
+**Example** `err.handler({ name: 'Name was not specified' })`, this will always result in an error.
+
+**Returns** `(response: string, options, message: string) => ...`<br>
+Options are the same, as you could provide for a normal returned function, ex. `{ body: {...}, headers: {...} }` <br>
+The message will be added to the body of the response.
+
+- err.require(...): Takes in an object, and checks whether each item is undefined or null.  
+
+
+
+
+
+
+
+
