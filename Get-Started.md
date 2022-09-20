@@ -1,5 +1,6 @@
 ### Requirements
 - TypeScript in your SvelteKit project
+- >= @next.489
 
 ### Install
 
