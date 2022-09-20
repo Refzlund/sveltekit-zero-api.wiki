@@ -11,8 +11,8 @@ Provides type-safety between front- and backend, but more importantly — create
 
 Inspired by [svelte-zero-api](https://github.com/ymzuiku/svelte-zero-api) by [ymzuiku](https://github.com/ymzuiku).
 
-![Assigning variables directly](./assign-var.gif)
-![Intellisense with API calls](./frontend-intellisense.gif)
+![Assigning variables directly](https://github.com/Refzlund/sveltekit-zero-api/blob/master/assign-var.gif)
+![Intellisense with API calls](https://github.com/Refzlund/sveltekit-zero-api/blob/master/frontend-intellisense.gif)
 
 ### Contributing to SvelteKit Zero  API
 Aquire [PNPM](https://pnpm.io/cli/install) — since the install script uses pnpm. 
