@@ -198,9 +198,9 @@ import type { ResponseBody, RequestParams } from 'sveltekit-zero-api'
 ResponseBody gets the body of a response, for a specific status-code.
 ```ts
            // Where response: { body: { products: Product[] } }
-let products: ResponseBody<typeof api.products.get, 'Ok'>['products']
+let products: ResponseBody<typeof api.products.GET, 'Ok'>['products']
 
-let productParams: RequestParams<typeof api.products.post> = {
+let productParams: RequestParams<typeof api.products.POST> = {
    body: { productName: 'Banana' },
    query: { value: 69.101 }
 }
