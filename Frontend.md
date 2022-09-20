@@ -2,6 +2,8 @@
 
 **Note:** Run  `npm run dev`  to generate  `api.ts` 
 
+Types are generated when the server is running, so if a type isn't there. Edge-case; start/restart the dev server.
+
 On the front-end you can access your api by importing it, and it will have type-safety all the way.
 
 
@@ -13,28 +15,25 @@ import api from '$src/api'
 **api.ts** is a generated file by Zero API. It will include the type and functions for the whole operation.
 If we have `src/routes/api/products.ts` as an endpoint with a POST, we can access it as `api.product.post`
 
-<br><br>
+
 
 #### **Request Parameters**
 The api will automatically pick up the paramters for the endpoint.
 ![Intellisense with API calls](./frontend-intellisense.gif)
-
-<br><br>
+<br>
 
 #### **Awaited promise**
-If you await an api function such as `api.products.get()`, you will get a [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) (unless you're using .$.).
+If you await an api function such as `api.products.GET()`, you will get a [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) (unless you're using .$.).
 
 ```ts
-let response = await api.products.get()
+let response = await api.products.GET()
 if(response.status == 200)
    console.log(response.body)
 
 // eqv. to
 
-api.products.get().ok(r => console.log(r.body))
+api.products.GET().ok(r => console.log(r.body))
 ```
-
-<br><br>
 
 #### **Slugs**
 If you have a route like <br>
@@ -44,9 +43,7 @@ You can access this by using
 ```ts
 api.products.warehouse$('austin-warehouse').storage.product$(productId).get()
 ```
-
-
-<br><br>
+<br>
 
 #### **[Load Function](https://kit.svelte.dev/docs/types#sveltejs-kit-loadinput)**
 In SvelteKit, the load functions has its own fetch which you can pass to the api.
