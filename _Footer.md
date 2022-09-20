@@ -1,1 +1,1 @@
-Next: [Backend](https://github.com/Refzlund/sveltekit-zero-api/wiki/Backend)
+Installation: [Get Started](https://github.com/Refzlund/sveltekit-zero-api/wiki/Get-Started) Recommended: [Backend](https://github.com/Refzlund/sveltekit-zero-api/wiki/Backend) Usage: [Frontend](https://github.com/Refzlund/sveltekit-zero-api/wiki/Get-Started)
