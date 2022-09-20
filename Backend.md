@@ -19,7 +19,7 @@ Inside our endpoint, we import `import type { API } from './$types'`. This type 
 
 ```ts
 import type { API } from './$types'
-export async function POST(event: API<Post>) => {
+export async function POST(event: API<Post>) {
 
 } 
 ```
@@ -37,7 +37,7 @@ interface Post {
    }
 }
 
-export const post = async (event: API<Post>) => {
+export async function POST(event: API<Post>) {
    // We get our typed body:
    const { productName } = await event.request.json()
 
