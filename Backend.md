@@ -13,7 +13,7 @@ interface Post {
 }
 ```
 
-`query` and `query.value` are marked as optional using '?'. (Note: This is not validated by ZeroAPI, in the function)
+`query` and `query.value` are marked as optional using '?'. (Note: This is not validated by ZeroAPI)
 
 Inside our endpoint, we import `import type { API } from './$types'`. This type includes [SvelteKits generated type](https://kit.svelte.dev/docs/types#sveltejs-kit-requestevent). It takes our previously created interface `Post` as generic input:
 
