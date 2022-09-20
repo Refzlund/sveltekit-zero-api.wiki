@@ -41,19 +41,21 @@ If you have a route like <br>
 
 You can access this by using
 ```ts
-api.products.warehouse$('austin-warehouse').storage.product$(productId).get()
+api.products.warehouse$('austin-warehouse').storage.product$(productId).GET()
 ```
 <br>
 
 #### **[Load Function](https://kit.svelte.dev/docs/types#sveltejs-kit-loadinput)**
 In SvelteKit, the load functions has its own fetch which you can pass to the api.
 ```html
-<script context="module">
-   export async function load({ params, fetch }) {
+<script lang="ts" context="module">
+   import { PageLoad } from './$types'
+
+   export async const load: PageLoad = ({ params, fetch }) => {
       const { id } = params
 
       // Pass `fetch` as the second argument
-      const response = await api.products.id$(id).get({}, fetch)
+      const response = await api.products.id$(id).GET({}, fetch)
 
       return {
          status: response.status,
@@ -82,19 +84,19 @@ api.product.get().ok(response => { console.log(response.body.message) })
 
 Every response-code has their own callback
 ```ts
-Ok: 200            // .ok(response => )
-BadRequest: 400    // .badRequest(response => ) 
-InternalError: 500 // .internalError(response => )
+Ok: 200            // .Ok(response => )
+BadRequest: 400    // .BadRequest(response => ) 
+InternalError: 500 // .InternalError(response => )
 ```
 And some callbacks cover more:
 ```ts
-any: xxx           // .any(r => )
+Any: xxx           // .Any(r => )
 Informational: 1xx // .Informational(r => )
 Success: 2xx       // .Success(r => )
-redirection: 3xx   // .redirection(r => )
+Redirect: 3xx      // .Redirect(r => )
 ClientError: 4xx   // .ClientError(r => )
 ServerError: 5xx   // .ServerError(r => )
-error: 4xx or 5xx  // .error(r => )
+Error: 4xx or 5xx  // .Error(r => )
 ```
 
 <br><br>
@@ -160,7 +162,7 @@ or
 
 In case of 200 (Ok) or 201 (Created)
 
-<br><br>
+<br>
 
 #### **._.**
 If an endpoint does not return a status-code, but you still want a callback use **._.** wildcard:
@@ -168,7 +170,7 @@ If an endpoint does not return a status-code, but you still want a callback use 
 api.product.GET()._.UnavailableForLegalReasons(handleError)
 ```
 
-<br><br>
+<br>
 
 #### **.$.** (dollar)
 An **exception** to getting a `Promise<Response>`, is using the wildcard `.$.`
@@ -181,15 +183,15 @@ If the return isn't an `Ok`, then it returns undefined.
 // products: Product[] | undefined
 let products = await api.product.GET().$.Ok(r => r.body)
 if(!products) {
-	console.error('Did not receive any products.')
-	return
+   console.error('Did not receive any products.')
+   return
 }
 ```
 
 ![Assigning variables directly](./assign-var.gif)
 
 
-<br><br>
+<br>
 
 #### **Accessing types**
 ```ts
@@ -199,7 +201,7 @@ import type { ResponseBody, RequestParams } from 'sveltekit-zero-api'
 ResponseBody gets the body of a response, for a specific status-code.
 ```ts
            // Where response: { body: { products: Product[] } }
-let products: ResponseBody<typeof api.products.get, 200>['products']
+let products: ResponseBody<typeof api.products.get, 'Ok'>['products']
 
 let productParams: RequestParams<typeof api.products.post> = {
    body: { productName: 'Banana' },
