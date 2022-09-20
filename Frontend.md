@@ -49,7 +49,7 @@ api.products.warehouse$('austin-warehouse').storage.product$(productId).GET()
 In SvelteKit, the load functions has its own fetch which you can pass to the api.
 ```html
 <script lang="ts" context="module">
-   import { PageLoad } from './$types'
+   import type { PageLoad } from './$types'
 
    export const load: PageLoad = async ({ params, fetch }) => {
       const { id } = params
