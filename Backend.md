@@ -144,6 +144,22 @@ export async function POST(event: API<Post>) {
    ...
 ```
 
+The front-end response will be a BadRequest, with 
+```ts
+{
+   body: {
+      errors: {
+         boink?: string
+         message?: string
+         test?: string
+      },
+      message?: string
+   }
+}
+```
+The error properties are optional, since they only _may_ error. If a `key` (ex. `boink`), fails multiple times, the first one will always show. `boink` will therefore show `"Required"`, before `"Must be longer than 2 characters"`.
+
+
 ### `err` (short for error)
 #### `err.handler(...args: (Record<any,any> | null)[])`
 Returns a response-function if an error (argument that is an object with 1 or more keys) is reported.<br>
@@ -155,8 +171,12 @@ If an object-argument has any keys, `err.handler` will resolve as an error occur
 Options are the same, as you could provide for a normal returned function, ex. `{ body: {...}, headers: {...} }` <br>
 The message will be added to the body of the response.
 
-- err.require(...): Takes in an object, and checks whether each item is undefined or null.  
+- `err.require(obj: Record<any, any>, errorMsg?: string)`: Takes in an object, and checks whether each item is undefined or null.  
+- `err.type(obj: Record<any, any>, types: Record<keyof obj, string> | string)`: Will check each key of obj, to see if it matches the assigned type.
+- `err.test(condition: any, errors: Record<any, any>)`: If condition fails, will result in the errors specificed
+- `err.match(obj: Record<any, any>, RegExp | Record<keyof obj, RegExp>, errorMsg?: Record<keyof obj, string> | string)`: Tests each value of obj of a RegExpression, if it fails, it will result in the specified error.
 
+Note: The only one that fails if undefined/null is `require` — others just ignore that key/value.
 
 
 
