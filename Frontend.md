@@ -13,14 +13,13 @@ On the front-end you can access your api by importing it, and it will have type-
 import api from '$src/api'
 ```
 **api.ts** is a generated file by Zero API. It will include the type and functions for the whole operation.
-If we have `src/routes/api/products.ts` as an endpoint with a POST, we can access it as `api.product.post`
-
-
+If we have `src/routes/api/products/+server.ts` as an endpoint with a POST, we can access it as `api.products.POST`
+<br><br>
 
 #### **Request Parameters**
 The api will automatically pick up the paramters for the endpoint.
 ![Intellisense with API calls](./frontend-intellisense.gif)
-<br>
+<br><br>
 
 #### **Awaited promise**
 If you await an api function such as `api.products.GET()`, you will get a [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) ([unless you're using .$.](https://github.com/Refzlund/sveltekit-zero-api/wiki/Frontend#-dollar)).
@@ -34,10 +33,11 @@ if(response.status == 200)
 
 api.products.GET().ok(r => console.log(r.body))
 ```
+<br>
 
 #### **Slugs**
 If you have a route like <br>
-`src/routes/api/products/[warehouse]/storage/[product].ts`
+`src/routes/api/products/[warehouse]/storage/[product]/+server.ts`
 
 You can access this by using
 ```ts
@@ -66,10 +66,7 @@ In SvelteKit, the load functions has its own fetch which you can pass to the api
    }
 </script>
 ```
-
-
-
-<br><br>
+<br>
 
 #### **Callbacks**
 For every response in your endpoint, there will be a callback function. If your backend returns 
@@ -79,8 +76,9 @@ return Ok({ body: { message: 'Hello there' } })
 ```
 Then you can access it doing:
 ```ts
-api.product.get().ok(response => { console.log(response.body.message) })
+api.product.GET().ok(response => { console.log(response.body.message) })
 ```
+<br>
 
 Every response-code has their own callback
 ```ts
@@ -98,8 +96,7 @@ ClientError: 4xx   // .ClientError(r => )
 ServerError: 5xx   // .ServerError(r => )
 Error: 4xx or 5xx  // .Error(r => )
 ```
-
-<br><br>
+<br>
 
 #### **The types in the backend are available in the frontend**
 ```ts
@@ -164,7 +161,7 @@ In case of 200 (Ok) or 201 (Created)
 
 <br>
 
-#### **._.**
+#### **._.** <sub>(underscore)</sub>
 If an endpoint does not return a status-code, but you still want a callback use **._.** wildcard:
 ```ts
 api.product.GET()._.UnavailableForLegalReasons(handleError)
@@ -172,7 +169,7 @@ api.product.GET()._.UnavailableForLegalReasons(handleError)
 
 <br>
 
-#### **.$.** (dollar)
+#### **.$.** <sub>(dollar)</sub>
 An **exception** to getting a `Promise<Response>`, is using the wildcard `.$.`
 
 This returns whatever is returned from the trailing callback. Naturally, only one is allowed. And is only allowed in the end of the function.
