@@ -83,9 +83,9 @@ export async function POST(event: API<Post>) {
    ...
 } 
 ```
-If these queries are present, they can be accessed with or without a [deconstructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment#description). The `querySpread` by default, formats the values using a formatting determination algorithm. This does not validate the specific type, [so remember to do type checking](https://github.com/Refzlund/sveltekit-zero-api/wiki/Backend#error-handling). You can opt-out on the formatting using second parameter; `querySpread(event, false)`
+If these queries are present, they can be accessed with or without a [deconstructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment#description). The `querySpread` by default, formats the values using a [formatting determination algorithm](https://github.com/Refzlund/sveltekit-zero-api/blob/master/src/lib/querySpread.ts#L68). This does not validate the specific type, [so remember to do type checking](https://github.com/Refzlund/sveltekit-zero-api/wiki/Backend#error-handling). You can opt-out on the formatting using second parameter; `querySpread(event, false)`
 
-#### Formatting determination
+### Formatting determination
 ```ts
 "abc"        => "abc"
 "123.12"     => 123.12      // Only contains numbers
@@ -102,6 +102,8 @@ If these queries are present, they can be accessed with or without a [deconstruc
 "2022-05-06T22:15:11.244Z"   => new Date("2022-05-06T22:15:11.244Z") // Only accepts ISO-date strings (i.e. `new Date().toISOString()`) 
 '"2022-05-06T22:15:11.244Z"' => new Date("2022-05-06T22:15:11.244Z") // Has quotes around the ISO-string (from `new Date()`)
 ```
+
+
 
 
 ## Error Handling
