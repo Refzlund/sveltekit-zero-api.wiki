@@ -11,6 +11,7 @@
 	    watchAPI()
 	}
    ```
+3. Run the project `pnpm dev`/`npm run dev` — running the server generates the types for the project.
 
 ### Configuration
 #### **watchAPI**
