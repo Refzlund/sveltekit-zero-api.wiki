@@ -37,4 +37,4 @@ Will be generated at `npm run dev` at ↑ outputDir
 | onError | Function to be called on error | `undefined`
 | onSuccess | Function to be called on success | `undefined`
 | stringifyQueryObjects | If a query value in a key-value pair is an object, it will be stringified automatically  | `true`
-| prependCallbacks | Prepends callbacks. Ex.: `(method) => method.ServerError(errorHandler)` <sup>[tip](https://github.com/Refzlund/sveltekit-zero-api#error-handling-component)</sup> | `undefined`
+| prependCallbacks | Prepends callbacks. Ex.: `(method) => method.ServerError(errorHandler)` | `undefined`
