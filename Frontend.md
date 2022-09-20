@@ -51,7 +51,7 @@ In SvelteKit, the load functions has its own fetch which you can pass to the api
 <script lang="ts" context="module">
    import { PageLoad } from './$types'
 
-   export async const load: PageLoad = ({ params, fetch }) => {
+   export const load: PageLoad = async ({ params, fetch }) => {
       const { id } = params
 
       // Pass `fetch` as the second argument
