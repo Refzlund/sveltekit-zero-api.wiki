@@ -171,10 +171,14 @@ If an object-argument has any keys, `err.handler` will resolve as an error occur
 Options are the same, as you could provide for a normal returned function, ex. `{ body: {...}, headers: {...} }` <br>
 The message will be added to the body of the response.
 
-- `err.require(obj: Record<any, any>, errorMsg?: string)`: Takes in an object, and checks whether each item is undefined or null.  
-- `err.type(obj: Record<any, any>, types: Record<keyof obj, string> | string)`: Will check each key of obj, to see if it matches the assigned type.
-- `err.test(condition: any, errors: Record<any, any>)`: If condition fails, will result in the errors specificed
-- `err.match(obj: Record<any, any>, RegExp | Record<keyof obj, RegExp>, errorMsg?: string)`: Tests each value of obj of a RegExpression, if it fails, it will result in the specified error.
+- `err.require(obj: Record<any, any>, errorMsg?: string)`<br>
+   Takes in an object, and checks whether each item is undefined or null.  
+- `err.type(obj: Record<any, any>, types: Record<keyof obj, string> | string)`<br>
+   Will check each key of obj, to see if it matches the assigned type.
+- `err.test(condition: any, errors: Record<any, any>)`<br>
+   If condition fails, will result in the errors specificed
+- `err.match(obj: Record<any, any>, RegExp | Record<keyof obj, RegExp>, errorMsg?: string)`<br>
+   Tests each value of obj of a RegExpression, if it fails, it will result in the specified error.
 
 Note: The only one that fails if undefined/null is `require` — others just ignore that key/value.
 
