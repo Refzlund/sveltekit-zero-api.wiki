@@ -4,7 +4,7 @@
 
 ### Install
 
-1. Add to project: `npm i sveltekit-zero-api -D`
+1. Add to project: `npm i sveltekit-zero-api -D`/`pnpm add sveltekit-zero-api -D`
 2. Add watchAPI at the top of `svelte.config.js`:
    ```ts
 	import { watchAPI } from 'sveltekit-zero-api'
@@ -12,7 +12,7 @@
 	    watchAPI()
 	}
    ```
-3. Run the project `pnpm dev`/`npm run dev` — running the server generates the types for the project.
+3. Run the project `npm run dev`/`pnpm dev` — running the server generates the types for the project.
 
 ### Configuration
 #### **watchAPI**
