@@ -23,7 +23,7 @@ The api will automatically pick up the paramters for the endpoint.
 <br>
 
 #### **Awaited promise**
-If you await an api function such as `api.products.GET()`, you will get a [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) (unless you're using .$.).
+If you await an api function such as `api.products.GET()`, you will get a [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) ([unless you're using .$.](https://github.com/Refzlund/sveltekit-zero-api/wiki/Frontend#-dollar)).
 
 ```ts
 let response = await api.products.GET()
@@ -170,7 +170,7 @@ api.product.GET()._.UnavailableForLegalReasons(handleError)
 
 <br><br>
 
-#### **.$.**
+#### **.$.** (dollar)
 An **exception** to getting a `Promise<Response>`, is using the wildcard `.$.`
 
 This returns whatever is returned from the trailing callback. Naturally, only one is allowed. And is only allowed in the end of the function.
