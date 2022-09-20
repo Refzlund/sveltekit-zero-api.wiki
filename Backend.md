@@ -83,7 +83,7 @@ export async function POST(event: API<Post>) {
    ...
 } 
 ```
-If these queries are present, they can be accessed with or without a [deconstructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment#description). The `querySpread` by default, formats the values using a formatting determination algorithm. This does not validate the specific type, so remember to do type checking. You can opt-out on the formatting using second parameter; `querySpread(event, false)`
+If these queries are present, they can be accessed with or without a [deconstructor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment#description). The `querySpread` by default, formats the values using a formatting determination algorithm. This does not validate the specific type, [so remember to do type checking](https://github.com/Refzlund/sveltekit-zero-api/wiki/Backend#error-handling). You can opt-out on the formatting using second parameter; `querySpread(event, false)`
 
 #### Formatting determination
 ```ts
