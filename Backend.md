@@ -19,6 +19,8 @@ interface Post {
 
 Inside our endpoint, we import `import type { API } from './$types'`. This type includes [SvelteKits generated type](https://kit.svelte.dev/docs/types#sveltejs-kit-requestevent). It takes our previously created interface `Post` as generic input:
 
+> NOTE: Currently there's a bug with TypeScript, that makes relative paths (e.g. `./$types`), not always work due to the `+` in `+server.ts`. If it doesn't work, then you can import API via `import type { API } from 'sveltekit-zero-api'`
+
 ```ts
 import type { API } from './$types'
 export async function POST(event: API<Post>) {
