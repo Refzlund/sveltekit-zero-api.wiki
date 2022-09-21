@@ -118,16 +118,13 @@ import { querySpread, err } from 'sveltekit-zero-api'
 export async function POST(event: API<Post>) {
    const { message } = await event.request.json()
 
-   const query = querySpread(event) as Post['query']
+   const query = querySpread(event)
    // We can't refer `const query` directly to `err.require`,
    // since if query.boink is undefined, it will not be in the object in the first place.
    const { boink, test } = query
 
    // We define variable for our `err.handler`
-   let errorResponse
-
-   // Notice the assignemt operation:
-   if (errorResponse = err.handler(
+   let errorResponse = err.handler(
       // Requires these values to be present
       err.require({ boink, test, message }),
 
@@ -139,7 +136,9 @@ export async function POST(event: API<Post>) {
 
       // It matches (0) each value of each key, to the (1) Regex expression, and (2) errors if it fails:
       err.match({ message }, /Giraffe/g, 'Must include the word "Giraffe"')
-   ))
+   )
+
+   if (errorResponse)
       // if `errorResponse` exists, then we can return it with a parameter of the status we'd return:
       return errorResponse('BadRequest')
 
