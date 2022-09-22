@@ -176,7 +176,6 @@ This returns whatever is returned from the trailing callback. Naturally, only on
 If the return isn't an `Ok`, then it returns undefined.
 
 ```ts
-// Since we don't »await«
 // products: Product[] | undefined
 let products = await api.product.GET().$.Ok(r => r.body)
 if(!products) {
