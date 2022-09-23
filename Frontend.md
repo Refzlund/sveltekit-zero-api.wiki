@@ -46,7 +46,9 @@ api.products.warehouse$('austin-warehouse').storage.product$(productId).GET()
 <br>
 
 #### **[Load Function](https://kit.svelte.dev/docs/types#sveltejs-kit-loadinput)**
-In SvelteKit, the load functions has its own fetch which you can pass to the api. If running an `api` call on the client **and server**, without providing a fetch function as the second argument — the `api` will only be called on the client.
+In SvelteKit, the load functions has its own fetch which you can pass to the api. 
+
+If running an `api` call on the client **and server**, without providing a fetch function as the second argument — the `api` will only be called on the client.
 
 ```html
 
