@@ -46,25 +46,26 @@ api.products.warehouse$('austin-warehouse').storage.product$(productId).GET()
 <br>
 
 #### **[Load Function](https://kit.svelte.dev/docs/types#sveltejs-kit-loadinput)**
-In SvelteKit, the load functions has its own fetch which you can pass to the api.
+In SvelteKit, the load functions has its own fetch which you can pass to the api. If running an `api` call on the client **and server**, without providing a fetch function as the second argument — the `api` will only be called on the client.
+
 ```html
-<script lang="ts" context="module">
-   import type { PageLoad } from './$types'
 
-   export const load: PageLoad = async ({ params, fetch }) => {
-      const { id } = params
+import type { PageLoad } from './$types'
 
-      // Pass `fetch` as the second argument
-      const response = await api.products.id$(id).GET({}, fetch)
+export const load: PageLoad = async ({ params, fetch }) => {
+   const { id } = params
 
-      return {
-         status: response.status,
-         props: {
-            product: response.ok && response.body
-         }
+   // Pass `fetch` as the second argument
+   const response = await api.products.id$(id).GET({}, fetch)
+
+   return {
+      status: response.status,
+      props: {
+        product: response.ok && response.body
       }
    }
-</script>
+}
+
 ```
 <br>
 
