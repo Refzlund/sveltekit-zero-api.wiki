@@ -38,3 +38,4 @@ Will be generated at `npm run dev` at ↑ outputDir
 | onSuccess | Function to be called on success | `undefined`
 | stringifyQueryObjects | If a query value in a key-value pair is an object, it will be stringified automatically  | `true`
 | prependCallbacks | Prepends callbacks. Ex.: `(method) => method.ServerError(errorHandler)` | `undefined`
+| sendEmptyBodyAsJSON | If this is true, it will send the body of each request as an empty JSON to provide a backend error message when trying to use `request.json()` | true
