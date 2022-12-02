@@ -36,7 +36,7 @@ Due to how Sveltekit Zero API works, it must be a type returned from `sveltekit-
 import type { API } from './$types'
 import { Ok, BadRequest, InternalError } from 'sveltekit-zero-api/http'
 
-interface Post {
+type Post = {
    body: {
       productName: string
    }
@@ -60,7 +60,7 @@ A handy utility function is `querySpread` — it will make an object of your que
 import type { API } from './$types'
 import { querySpread } from 'sveltekit-zero-api'
 
-interface Post {
+type Post = {
    query: {
       age: number
       name: string
