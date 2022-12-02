@@ -5,7 +5,8 @@ Endpoints are the URLs where we use our methods; GET, POST, PUT etc.
 These *can* take a **body** or a **query**. Let's define our endpoint inputs:
 
 ```ts
-interface Post {
+// * Use types instead of interfaces
+type Post = {
    body: {
       productName: string
    },
