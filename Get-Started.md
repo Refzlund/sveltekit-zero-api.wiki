@@ -1,24 +1,27 @@
 ### Requirements
 - TypeScript in your SvelteKit project
-- \>= @next.489
 
 ### Install
 
 1. Add to project: `npm i sveltekit-zero-api -D`/`pnpm add sveltekit-zero-api -D`
-2. Add watchAPI at the top of `svelte.config.js`:
+2. Add Vite Plugin to your `vite.config.ts`:
    ```ts
-	import { watchAPI } from 'sveltekit-zero-api'
-	if (process.env.NODE_ENV !== 'production') {
-	    watchAPI()
-	}
+   import { zeroAPI } from 'sveltekit-zero-api'
+
+   const config: UserConfig = {
+      plugins: [
+         sveltekit(),
+         zeroAPI()
+      ]
+   }
    ```
 3. Run the project `npm run dev`/`pnpm dev` — running the server generates the types for the project.
 
 ### Configuration
-#### **watchAPI**
+#### **Vite Plugin Config**
 | Property | Description | Default
 | --- | --- | ---
-| watchDir | The directory which will be watched for changes | `'src/routes'`
+| routesDir | The directory where we may locate `+server.ts` files | `'src/routes'`
 | outputDir | Where api.ts (to import) will be written | `'src'`
 | apiName | The name of the output-file API config | `'api'`
 
