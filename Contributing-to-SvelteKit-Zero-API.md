@@ -1,7 +1,6 @@
-Aquire [PNPM](https://pnpm.io/cli/install) — since the install script uses pnpm. 
+Get the project; `git clone https://github.com/Refzlund/sveltekit-zero-api.git`, and initialize the project using `pnpm i`
 
-Get the project; `git clone https://github.com/Refzlund/sveltekit-zero-api.git`, and initialize the project using `node install`
+In one terminal, run the packager which watches files: `pnpm package`
+In another, run `pnpm dev` to start dev server
 
-When changes are made to `src/lib`, package the project and install the package using `node pack`
-
-Run the (SvelteKit) project using `pnpm dev`
+Reference the library inside dev using `$sveltekit-zero-api`, for any testing purposes.
