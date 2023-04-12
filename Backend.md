@@ -18,13 +18,14 @@ type Post = {
 
 `query` and `query.value` are marked as optional using '?'. (Note: This is not validated by ZeroAPI)
 
-Inside our endpoint, we import `import type { API } from './$types'`. This type includes [SvelteKits generated type](https://kit.svelte.dev/docs/types#sveltejs-kit-requestevent). It takes our previously created interface `Post` as generic input:
-
-> NOTE: Currently there's a bug with TypeScript, that makes relative paths (e.g. `./$types`), not always work due to the `+` in `+server.ts`. If it doesn't work, then you can import API via `import type { API } from 'sveltekit-zero-api'`
+Inside our endpoint, we import `import type { API } from 'sveltekit-zero-api'`. 
+To get additional benefits from [SvelteKits generated type](https://kit.svelte.dev/docs/types#sveltejs-kit-requestevent), we can (optionally) import `RequestEvent`:
 
 ```ts
-import type { API } from './$types'
-export async function POST(event: API<Post>) {
+import type { API } from 'sveltekit-zero-api'
+import type { RequestEvent } from './$types'
+
+export async function POST(event: API<Post, RequestEvent>) {
 
 } 
 ```
@@ -33,7 +34,8 @@ An endpoint (ex. `api.product.post`) **must** return a response.
 Due to how Sveltekit Zero API works, it must be a type returned from `sveltekit-zero-api/http`. (All [generalized](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) HTTP responses are covered)
 
 ```ts
-import type { API } from './$types'
+import type { API } from 'sveltekit-zero-api'
+import type { RequestEvent } from './$types'
 import { Ok, BadRequest, InternalError } from 'sveltekit-zero-api/http'
 
 type Post = {
@@ -42,7 +44,7 @@ type Post = {
    }
 }
 
-export async function POST(event: API<Post>) {
+export async function POST(event: API<Post, RequestEvent>) {
    // We get our typed body:
    const { productName } = await event.request.json()
 
@@ -57,7 +59,8 @@ A handy utility function is `querySpread` — it will make an object of your que
 
 
 ```ts
-import type { API } from './$types'
+import type { API } from 'sveltekit-zero-api'
+import type { RequestEvent } from './$types'
 import { querySpread } from 'sveltekit-zero-api'
 
 type Post = {
@@ -72,7 +75,7 @@ type Post = {
    }
 }
 
-export async function POST(event: API<Post>) {
+export async function POST(event: API<Post, RequestEvent>) {
    // We get our typed body:
    const { 
       age,
@@ -113,10 +116,11 @@ If these queries are present, they can be accessed with or without a [deconstruc
 Handling errors in backend can be typed using another utility function of SvelteKit Zero API: `err` ... yeah just err.
 
 ```ts
-import type { API } from './$types'
+import type { API } from 'sveltekit-zero-api'
+import type { RequestEvent } from './$types'
 import { querySpread, err } from 'sveltekit-zero-api'
 
-export async function POST(event: API<Post>) {
+export async function POST(event: API<Post, RequestEvent>) {
    const { message } = await event.request.json()
 
    const query = querySpread(event)
