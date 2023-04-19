@@ -10,10 +10,12 @@ Unfortunately due to an issue with SvelteKit or TypeScript when the dev test ref
 
 I have found that 
 
-1. Go to `api-updater` line 140 selecting `$dist`
-2. Open a global search
-3. Change all references to `$abcd`
-4. Close VSCode, and then open VSCode project again
-5. Change all references like before from `\$abcd` to `$dist`
+1. Open a global search
+2. Change all references from `\$dist` to `$abcd`
+
+![image](https://user-images.githubusercontent.com/21252096/233137332-2285eb6f-b0d5-4f83-997f-9c442cb1ce7c.png)
+
+3. Close VSCode, and then open VSCode project again
+4. Change all references like before from `\$abcd` to `$dist`
 
 Fixes this issue per session.
